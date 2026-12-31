@@ -1,5 +1,9 @@
 # dsh-safe-cleanup
 
+**简体中文（主要语言）** · [English (English-only view)](./README.en.md)
+
+> 文档硬性条件：本仓库的插件说明必须同时提供中英文两版；`README.md` 为中文主版本并默认首先展示；点击上方链接可在仓库内**只看英文版**（纯英文、不混排中文）。两版章节结构与命令保持一致，并由 `npm test` 强制校验，缺失任一版或切换链接即测试失败。
+
 「安全清理」—— DeepSeek Harness 通用清理插件。清理缓存与孤儿文件，自动保护我让 DSH 修改过的系统/配置文件及所有已装插件数据。
 
 - 纯 Node ≥20（兼容 24）、ESM、**零运行时依赖**、零外部网络请求。
@@ -92,7 +96,7 @@ WiseCare365 / 360 风格：先扫描、再清理。风险档 `safe / caution / r
 ## 测试与校验
 
 ```bash
-npm test                 # 10 项验收测试
+npm test                 # 全部验收测试（含中英双版文档契约校验）
 npm run validate:market  # 官方 format 1 索引校验器
 ```
 
@@ -101,3 +105,11 @@ npm run validate:market  # 官方 format 1 索引校验器
 ## 发布新版本
 
 先提交代码拿到 commit SHA，再执行 `node scripts/update-market-index.mjs --commit <SHA>` 追加版本条目，运行 `npm run validate:market` 校验后提交 `market/index.json`，并打同名 tag（`Vx.x.x`）。同步更新 `package.json` 的 `version` 与 `cordis.patch.yml` 头部注释。
+
+## 文档规范（硬性条件）
+
+1. 插件说明必须同时维护中英文两版：`README.md`（中文）与 `README.en.md`（纯英文）。
+2. 中文是主要语言，`README.md` 为仓库默认首先展示的版本。
+3. 两版顶部必须提供互相切换的链接；进入 `README.en.md` 后只看到英文内容，不混入中文正文。
+4. 两版章节结构、安装 / CLI 命令与校验脚本保持一致，不得只更新其中一版。
+5. 以上由 `npm test` 中的 `test/13-bilingual-docs.test.mjs` 强制校验，违反任意一条即测试失败。
