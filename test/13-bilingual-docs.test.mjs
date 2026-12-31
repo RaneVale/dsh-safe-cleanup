@@ -20,21 +20,24 @@ test('13 中英双版文档硬性契约', () => {
   const zh = fs.readFileSync(zhPath, 'utf8');
   const en = fs.readFileSync(enPath, 'utf8');
 
-  // 1) Chinese is primary and shown first; one click leads to the English-only view.
-  assert.match(zh, /主要语言/, '中文版必须声明中文为主要语言');
-  assert.match(zh, /\]\(\.\/README\.en\.md\)/, '中文版顶部必须提供英文版切换链接');
-  assert.match(en, /\]\(\.\/README\.md\)/, '英文版顶部必须提供中文版切换链接');
-  assert.match(en, /primary language/, '英文版必须标明中文为主要语言');
-  assert.match(en, /English-only view/, '英文版必须声明为纯英文视图');
+  // 1) Compact switch at the top: only language names, no verbose annotations.
+  const zhSwitch = '**简体中文** · [English](./README.en.md)';
+  const enSwitch = '**English** · [简体中文](./README.md)';
+  assert.ok(zh.startsWith(`# dsh-safe-cleanup\n\n${zhSwitch}\n`), '中文版顶部只显示简洁的语言切换');
+  assert.ok(en.startsWith(`# dsh-safe-cleanup\n\n${enSwitch}\n`), '英文版顶部只显示简洁的语言切换');
 
-  // 2) Clicking through really shows English only: no Chinese body text.
-  assert.equal(CJK.test(en), false, '英文版正文不得混入中文');
+  // 2) Clicking through really shows English only (the switch label excepted).
+  assert.equal(CJK.test(en.replace(enSwitch, '')), false, '英文版正文不得混入中文');
 
-  // 3) The hard condition itself is documented and enforced in both versions.
-  assert.match(zh, /硬性条件|文档规范/);
-  assert.match(en, /hard requirement|Documentation policy/);
+  // 3) The hard condition is documented in the policy section, not cluttered at the top.
+  assert.match(zh, /文档规范（硬性条件）/);
+  assert.match(en, /Documentation policy \(hard requirement\)/);
+  assert.match(zh, /主要语言/, '中文版须说明中文为主要语言');
+  assert.match(en, /primary language/, '英文版须说明中文为主要语言');
   assert.match(zh, /13-bilingual-docs\.test\.mjs/);
   assert.match(en, /13-bilingual-docs\.test\.mjs/);
+  assert.ok(!zh.includes('文档硬性条件：'), '中文版顶部不得堆砌说明块');
+  assert.ok(!en.includes('Documentation policy (hard requirement): this repository'), '英文版顶部不得堆砌说明块');
 
   // 4) Structure and command parity: neither version may drift alone.
   assert.equal(headings(zh, '## ').length, headings(en, '## ').length, '两版二级章节数必须一致');

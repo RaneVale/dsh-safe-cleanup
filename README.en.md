@@ -1,8 +1,6 @@
 # dsh-safe-cleanup
 
-**English (English-only view)** · [Simplified Chinese (primary language)](./README.md)
-
-> Documentation policy (hard requirement): this repository must maintain the plugin documentation in two versions, Chinese and English. `README.md` is the Chinese primary version shown first by default; clicking the link above opens an **English-only view** with no Chinese text mixed in. Both versions must keep identical section structure and commands, enforced by `npm test`: a missing version or a broken switch link fails the test suite.
+**English** · [简体中文](./README.md)
 
 "Safe Cleanup" - a general-purpose cleanup plugin for DeepSeek Harness. It removes caches and orphan files while automatically protecting the system/config files that DSH modified and all installed plugin data.
 
