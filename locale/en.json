@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "Safe cleanup",
+    "description": "Clean caches and orphan files while automatically protecting system/config files modified by DSH and all installed plugin data"
+  },
+  "menu": {
+    "safeCleanup": "Safe cleanup"
+  },
+  "panel": {
+    "title": "Safe cleanup workbench",
+    "subtitle": "Scan first, then clean; scanning never deletes any file"
+  },
+  "actions": {
+    "scan": "Start scan",
+    "rescan": "Rescan",
+    "cleanSelected": "Clean selected",
+    "confirm": "Confirm cleanup",
+    "cancel": "Cancel",
+    "viewTrash": "View quarantine",
+    "restoreBatch": "Restore by batch",
+    "purgeTrash": "Empty quarantine",
+    "selectAllSafe": "Select all no-risk items",
+    "selectSafeInCategory": "Select no-risk items in this category",
+    "markProtected": "Mark as protected",
+    "assignOwner": "Assign owner",
+    "release": "Release",
+    "selectAll": "Select all",
+    "invert": "Invert"
+  },
+  "status": {
+    "scanning": "Scanning…",
+    "scanned": "Scan complete",
+    "elapsed": "Elapsed {ms} ms",
+    "reclaimable": "Total reclaimable space",
+    "protectedCount": "Protected items",
+    "discoveredPlugins": "Plugins discovered this run",
+    "activeData": "Active data items",
+    "uninstalledResidue": "Uninstall residue items",
+    "progress": "Scan progress",
+    "idle": "Not scanned yet",
+    "sizeUnit": "bytes"
+  },
+  "categories": {
+    "convCache": "Conversation and projection caches",
+    "orphans": "Deleted-session residue (orphan attachments / projcache / cost-meter shards / spill)",
+    "pluginCache": "Plugin caches and old install packages",
+    "uninstalled": "Uninstalled plugin residue",
+    "workspaceScratch": "Workspace drafts and tool artifacts",
+    "systemCache": "System / browser / toolchain caches",
+    "protected": "Protected",
+    "unclassified": "Unclassified (read-only protection)"
+  },
+  "risk": {
+    "safe": "No risk",
+    "caution": "Needs confirmation",
+    "risk": "Risky",
+    "riskBanner": "{n} risky items are unchecked, click to view",
+    "whyRisk": "Why this is risky",
+    "suggestion": "Suggested handling",
+    "riskyInConfirm": "The following risky items were checked manually; confirm each one",
+    "silentCheckForbidden": "Silently checking risky items is forbidden"
+  },
+  "confirm": {
+    "title": "Second confirmation",
+    "body": "About to clean {count} items, estimated {size} to reclaim. Files are moved to quarantine and recoverable.",
+    "moveToTrash": "Moved to quarantine, recoverable",
+    "items": "Items to clean",
+    "estimated": "Estimated reclaimable space",
+    "purgeTitle": "Empty quarantine (second confirmation)",
+    "purgeBody": "This action is irreversible and must never be triggered by the model. Confirm again."
+  },
+  "table": {
+    "selected": "Select",
+    "path": "Path",
+    "size": "Size",
+    "category": "Category",
+    "risk": "Risk tier",
+    "reason": "Decision reason",
+    "protectionReason": "Protection rule hit",
+    "sortBySize": "Sort by size",
+    "search": "Search filter",
+    "count": "Items",
+    "volume": "Volume"
+  },
+  "protection": {
+    "dshModified": "Protected (modified by DSH)",
+    "pluginLock": "Protected (active plugin)",
+    "user": "Explicitly registered by user",
+    "static": "Statically protected directory",
+    "liveRef": "Live reference",
+    "fromSession": "From session {id} at {time}",
+    "fromPlugin": "Belongs to plugin {name}",
+    "readOnly": "Read-only section, not selectable",
+    "reasonPrefix": "Rule hit: {rule}"
+  },
+  "report": {
+    "title": "Scan report",
+    "summary": "Plugins discovered {plugins} / active data {active} / uninstall residue {residue}",
+    "dryRun": "Dry-run, no file will be deleted",
+    "noModel": "Basic scan is purely static and needs no model call"
+  },
+  "reasons": {
+    "renewableCache": "Renewable cache, not referenced by any active session",
+    "orphanAttachment": "Orphan attachment from a deleted session, no live reference",
+    "orphanProjcache": "Orphan projection cache from a deleted session",
+    "ledgerShard": "Statistics row / detail cache / billion-context shard of a deleted session",
+    "oldTgz": "Old install package in plugin-cache not referenced by any profile",
+    "uninstalledResidue": "Data / cache directory left by an uninstalled plugin",
+    "scratch": "Temporary artifact left by historical session tool execution",
+    "spill": "Expired spill directory with no active session reference",
+    "draft": "Ownerless draft folder",
+    "systemCache": "System / browser / toolchain cache, disabled by default",
+    "unclassified": "Cannot be attributed to any known plugin or session, read-only per fail-closed",
+    "protectedSkip": "Hits protected set P, skipped",
+    "nearConfig": "Near a config or credential directory, manual confirmation needed",
+    "largeItem": "Unusually large, manual confirmation needed"
+  },
+  "messages": {
+    "noPlan": "Plan not found, run a scan first to obtain a planId",
+    "confirmRequired": "Execution requires planId and confirm:true",
+    "fingerprintChanged": "Fingerprint changed, item skipped",
+    "skipped": "Skipped",
+    "moved": "Moved to quarantine",
+    "failed": "Failed",
+    "restored": "Restored to original location with identical content",
+    "batchRestored": "Batch {id} restored",
+    "notFound": "Target not found",
+    "purgeForbidden": "Emptying quarantine requires second confirmation and must never be model-triggered",
+    "purged": "Quarantine emptied, {n} batches removed",
+    "planCreated": "Plan {id} created",
+    "freed": "Freed {size}",
+    "nothingSelected": "Nothing selected",
+    "unclassifiedReadonly": "Unclassified items are read-only protected by default",
+    "applyDone": "Cleanup done: {ok} succeeded, {skip} skipped, {fail} failed"
+  },
+  "cli": {
+    "usage": "Usage: dsh-safe-cleanup [--home <dir>] [--dry-run|--apply] [--plan-id <id>] [--confirm] [--include-ledger] [--json] [--restore <batchId>] [--list-batches] [--purge]",
+    "home": "DSH_HOME root directory",
+    "dryRun": "Dry-run mode (default)",
+    "includeLedger": "Explicitly enable optional cleanup targets disabled by default",
+    "json": "Output JSON report",
+    "restore": "Restore by batch",
+    "purge": "Empty quarantine (second confirmation required)"
+  }
+}

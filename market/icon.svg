@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="dsh-safe-cleanup">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f9e79"/>
+      <stop offset="1" stop-color="#63cba7"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8 108 24v34c0 30-19 50-44 62-25-12-44-32-44-62V24z" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 58h44M48 70h32"/>
+    <path d="M64 38v34"/>
+  </g>
+  <path d="m50 88 12 12 22-24" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "安全清理",
+    "description": "清理缓存与孤儿文件，自动保护我让 DSH 修改过的系统/配置文件及所有已装插件数据"
+  },
+  "menu": {
+    "safeCleanup": "安全清理"
+  },
+  "panel": {
+    "title": "安全清理工作台",
+    "subtitle": "先扫描、再清理；扫描不会删除任何文件"
+  },
+  "actions": {
+    "scan": "开始扫描",
+    "rescan": "重新扫描",
+    "cleanSelected": "清理选中项",
+    "confirm": "确认清理",
+    "cancel": "取消",
+    "viewTrash": "查看隔离区",
+    "restoreBatch": "按批次恢复",
+    "purgeTrash": "清空隔离区",
+    "selectAllSafe": "一键全选无风险",
+    "selectSafeInCategory": "仅勾选当前分类无风险项",
+    "markProtected": "标记为保护",
+    "assignOwner": "指定归属",
+    "release": "放行",
+    "selectAll": "全选",
+    "invert": "反选"
+  },
+  "status": {
+    "scanning": "正在扫描…",
+    "scanned": "扫描完成",
+    "elapsed": "耗时 {ms} 毫秒",
+    "reclaimable": "总可释放空间",
+    "protectedCount": "已保护项数",
+    "discoveredPlugins": "本次发现的插件数",
+    "activeData": "活跃数据数",
+    "uninstalledResidue": "卸载残留数",
+    "progress": "扫描进度",
+    "idle": "尚未扫描",
+    "sizeUnit": "字节"
+  },
+  "categories": {
+    "convCache": "对话缓存与投影缓存",
+    "orphans": "已删会话残留（孤儿附件 / projcache / cost-meter 分片 / spill）",
+    "pluginCache": "插件缓存与旧安装包",
+    "uninstalled": "已卸载插件残留",
+    "workspaceScratch": "工作区草稿与工具产物",
+    "systemCache": "系统 / 浏览器 / 工具链缓存",
+    "protected": "已保护",
+    "unclassified": "归属未知（只读保护）"
+  },
+  "risk": {
+    "safe": "无风险",
+    "caution": "需确认",
+    "risk": "有风险",
+    "riskBanner": "{n} 项有风险未勾选，点击查看",
+    "whyRisk": "为什么有风险",
+    "suggestion": "建议处理方式",
+    "riskyInConfirm": "以下有风险项是你手动勾选的，请逐一确认",
+    "silentCheckForbidden": "严禁静默勾选有风险项"
+  },
+  "confirm": {
+    "title": "二次确认",
+    "body": "将清理 {count} 项，预计释放 {size}，文件将移入隔离区、可恢复。",
+    "moveToTrash": "移入隔离区、可恢复",
+    "items": "将清理的项数",
+    "estimated": "预计释放空间",
+    "purgeTitle": "清空隔离区（二次确认）",
+    "purgeBody": "此操作不可恢复，且禁止模型自动触发。请再次确认。"
+  },
+  "table": {
+    "selected": "勾选",
+    "path": "路径",
+    "size": "大小",
+    "category": "分类",
+    "risk": "风险档",
+    "reason": "判定理由",
+    "protectionReason": "保护命中原因",
+    "sortBySize": "按体积排序",
+    "search": "搜索过滤",
+    "count": "项数",
+    "volume": "体积"
+  },
+  "protection": {
+    "dshModified": "受保护（DSH 修改过）",
+    "pluginLock": "受保护（活跃插件）",
+    "user": "用户显式登记",
+    "static": "静态保护目录",
+    "liveRef": "存活引用",
+    "fromSession": "来源会话 {id} 于 {time}",
+    "fromPlugin": "所属插件 {name}",
+    "readOnly": "只读分区，不可勾选",
+    "reasonPrefix": "命中规则：{rule}"
+  },
+  "report": {
+    "title": "扫描报告",
+    "summary": "本次发现的插件数 {plugins} / 活跃数据数 {active} / 卸载残留数 {residue}",
+    "dryRun": "预演（dry-run），不会删除任何文件",
+    "noModel": "基础扫描为纯静态，无需任何模型调用"
+  },
+  "reasons": {
+    "renewableCache": "可再生缓存，未被任何活跃会话引用",
+    "orphanAttachment": "已删会话遗留的孤儿附件，无存活引用",
+    "orphanProjcache": "已删会话遗留的孤儿投影缓存",
+    "ledgerShard": "已删会话的统计行 / 明细缓存 / billion-context 分片",
+    "oldTgz": "plugin-cache 中未被任何 profile 引用的旧安装包",
+    "uninstalledResidue": "已卸载插件残留的数据 / 缓存目录",
+    "scratch": "历史会话工具执行留下的临时产物",
+    "spill": "过期且无活跃会话引用的 spill 目录",
+    "draft": "无主草稿夹",
+    "systemCache": "系统 / 浏览器 / 工具链缓存，默认关闭",
+    "unclassified": "无法归属到任何已知插件或会话，按 fail-closed 只读保护",
+    "protectedSkip": "命中受保护集合 P，跳过",
+    "nearConfig": "邻近配置或凭据目录，需人工确认",
+    "largeItem": "体积异常，需人工确认"
+  },
+  "messages": {
+    "noPlan": "未找到该计划，请先扫描生成 planId",
+    "confirmRequired": "执行必须带 planId 与 confirm:true",
+    "fingerprintChanged": "指纹变化，跳过该项",
+    "skipped": "已跳过",
+    "moved": "已移入隔离区",
+    "failed": "失败",
+    "restored": "已恢复到原位且内容一致",
+    "batchRestored": "批次 {id} 已恢复",
+    "notFound": "未找到目标",
+    "purgeForbidden": "清空隔离区需二次确认，且禁止模型自动触发",
+    "purged": "隔离区已清空，共移除 {n} 个批次",
+    "planCreated": "已生成计划 {id}",
+    "freed": "已释放 {size}",
+    "nothingSelected": "没有勾选任何项",
+    "unclassifiedReadonly": "归属未知项默认只读保护",
+    "applyDone": "清理完成：成功 {ok} 项，跳过 {skip} 项，失败 {fail} 项"
+  },
+  "cli": {
+    "usage": "用法：dsh-safe-cleanup [--home <dir>] [--dry-run|--apply] [--plan-id <id>] [--confirm] [--include-ledger] [--json] [--restore <batchId>] [--list-batches] [--purge]",
+    "home": "DSH_HOME 根目录",
+    "dryRun": "预演模式（默认）",
+    "includeLedger": "显式开启默认关闭的可选清理对象",
+    "json": "输出 JSON 报告",
+    "restore": "按批次恢复",
+    "purge": "清空隔离区（需二次确认）"
+  }
+}

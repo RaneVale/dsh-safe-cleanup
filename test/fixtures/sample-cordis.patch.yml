@@ -1,0 +1,6 @@
+patch:
+  target: settings.sidebar
+  insert:
+    - name: dsh-safe-cleanup
+      after: archived-sessions
+      group: settings

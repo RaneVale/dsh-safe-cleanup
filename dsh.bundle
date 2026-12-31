@@ -1,0 +1,18 @@
+{
+  "schema": "dsh.bundle/1",
+  "name": "dsh-safe-cleanup",
+  "displayNameKey": "meta.title",
+  "entry": "./src/index.mjs",
+  "panel": "./src/panel/index.mjs",
+  "locale": "./locale",
+  "data": "$DSH_HOME/plugin-data/dsh-safe-cleanup",
+  "trash": "$DSH_HOME/trash/dsh-safe-cleanup",
+  "profiles": ["web", "desktop", "cli", "acp", "headless"],
+  "capabilities": {
+    "scan": true,
+    "apply": true,
+    "restore": true,
+    "settings": true,
+    "modelTools": []
+  }
+}

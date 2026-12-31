@@ -1,0 +1,22 @@
+.dsh-cleanup-panel { display: flex; flex-direction: column; gap: 12px; font-size: 13px; }
+.dsh-head h1 { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+.dsh-head p { margin: 2px 0; opacity: .8; }
+.dsh-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.dsh-actions button { padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.dsh-stats { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 0; border-top: 1px solid currentColor; }
+.dsh-risk-banner { padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+.dsh-body { display: flex; gap: 16px; }
+.dsh-cats { list-style: none; padding: 0; margin: 0; min-width: 240px; }
+.dsh-cats li { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.dsh-cats li.readonly { opacity: .75; cursor: default; }
+.dsh-cat-meta, .dsh-cat-ro, .dsh-cat-check { font-size: 12px; opacity: .75; }
+.dsh-detail { flex: 1; overflow: auto; }
+.dsh-tools { display: flex; gap: 8px; margin-bottom: 8px; }
+.dsh-detail table { width: 100%; border-collapse: collapse; }
+.dsh-detail th, .dsh-detail td { padding: 6px 8px; text-align: left; border-bottom: 1px solid currentColor; vertical-align: top; }
+.dsh-path { word-break: break-all; }
+.dsh-risk { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+.dsh-why { display: block; font-size: 12px; opacity: .8; }
+.dsh-confirm { padding: 16px; border-radius: 12px; max-width: 520px; }
+.dsh-confirm h2 { font-size: 14px; font-weight: 500; }
+.dsh-risky-list { font-size: 12px; }

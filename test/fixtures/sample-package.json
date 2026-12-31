@@ -1,0 +1,10 @@
+{
+  "name": "web",
+  "dependencies": {
+    "demo-plugin": "1.0.0",
+    "local-plugin": "file:../plugins/local-plugin"
+  },
+  "devDependencies": {
+    "remote-plugin": "github:example/remote-plugin"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "dsh-safe-cleanup",
+  "version": "1.0.0",
+  "description": "Safe cleanup for DeepSeek Harness: scan caches and orphan files while protecting DSH-modified system/config files and all installed plugin data.",
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1"
+  },
+  "bin": {
+    "dsh-safe-cleanup": "./bin/cli.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core": "./src/core/index.mjs",
+    "./cli": "./bin/cli.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "locale",
+    "market",
+    "scripts",
+    "cordis.patch.yml",
+    "dsh.bundle",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "displayNameKey": "meta.title",
+    "locale": "locale",
+    "panel": "./src/panel/index.mjs",
+    "entry": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "validate:market": "node scripts/validate-market-index.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "cleanup",
+    "cache",
+    "orphan-files",
+    "safe-cleanup",
+    "disk-cleanup"
+  ],
+  "author": {
+    "name": "RaneVale",
+    "url": "https://github.com/RaneVale"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RaneVale/dsh-safe-cleanup.git"
+  },
+  "homepage": "https://github.com/RaneVale/dsh-safe-cleanup#readme",
+  "bugs": {
+    "url": "https://github.com/RaneVale/dsh-safe-cleanup/issues"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.4.0-rc.2"
+  }
+}
