@@ -17,8 +17,9 @@ const CJK = /[\u3400-\u9fff]/;
 test('13 中英双版文档硬性契约', () => {
   assert.ok(fs.existsSync(zhPath), '中文主版本 README.md 必须存在');
   assert.ok(fs.existsSync(enPath), '纯英文版 README.en.md 必须存在');
-  const zh = fs.readFileSync(zhPath, 'utf8');
-  const en = fs.readFileSync(enPath, 'utf8');
+  // Normalize CRLF so the contract holds on Windows checkouts (core.autocrlf=true).
+  const zh = fs.readFileSync(zhPath, 'utf8').replace(/\r\n/g, '\n');
+  const en = fs.readFileSync(enPath, 'utf8').replace(/\r\n/g, '\n');
 
   // 1) Compact switch at the top: only language names, no verbose annotations.
   const zhSwitch = '**简体中文** · [English](./README.en.md)';
