@@ -1,7 +1,8 @@
-# dsh-safe-cleanup (安全清理) V1.0.0
+# dsh-safe-cleanup (安全清理) V1.1.0
 # Bundle patch: installs one Loader row into the profile's plugin roster.
-# The Settings sidebar "安全清理" workbench is declared by package.json
-# `dsh.panel` / `dsh.displayNameKey` + locale/*.json, NOT by this patch file.
+# The Settings sidebar "安全清理" workbench is contributed by the browser half
+# declared in package.json `dsh.client` (settings.section slot), NOT by this
+# patch file.
 # `dsh plugin add` applies this patch automatically — do NOT insert it manually.
 # insert[].name MUST stay exactly equal to package.json.name (dsh-safe-cleanup),
 # otherwise DSH bundle validation / module resolution fails.

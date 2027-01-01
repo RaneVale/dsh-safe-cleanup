@@ -28,8 +28,8 @@ test('08 英文标识一致、中文显示名与两份语言包齐全', () => {
 
   const reg = panelRegistration();
   assert.equal(reg.nameMatches, true);
-  assert.equal(reg.sidebar, 'settings.sidebar');
-  assert.equal(reg.topbarIcon, false);
+  assert.equal(reg.slot, 'settings.section');
+  assert.equal(reg.clientEntry, './client/client.js');
   assert.ok(reg.profiles.includes('web') && reg.profiles.includes('desktop'));
 
   const zh = JSON.parse(fs.readFileSync(path.join(ROOT, 'locale', 'zh.json'), 'utf8'));

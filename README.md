@@ -7,9 +7,9 @@
 - 纯 Node ≥20（兼容 24）、ESM、**零运行时依赖**、零外部网络请求。
 - Docker（绿联 NAS / Linux x64）与 Windows / macOS / Linux 桌面版共用同一套 `src/core/*`，仅 `env.mjs` 的能力探测结果不同。
 - 支持 `web / desktop / cli / acp / headless` 全部 profile。
-- 形态：DSH Host bundle，`dsh.bundle.patch` → `cordis.patch.yml`，`dsh plugin add` 后自动注册，**无需手动 insert**。
+- 形态：DSH Host bundle，`dsh.bundle.patch` → `cordis.patch.yml` 注册 Loader 行；宿主入口导出 Cordis 标准 `apply(ctx, config)`，设置页由 `dsh.client` 浏览器模块注册到官方 `settings.section` slot，`dsh plugin add` 后自动注册并生效，**无需手动 insert**。
 
-> Compatible with: dsh >=0.3.0-rc.1, Node.js >= 20
+> Compatible with: dsh >=0.4.0-rc.2, Node.js >= 20
 >
 > Install: `dsh plugin --profile web add github:RaneVale/dsh-safe-cleanup`
 
@@ -24,7 +24,7 @@ dsh plugin --profile desktop add dsh-safe-cleanup
 dsh plugin --profile <your-profile> add github:RaneVale/dsh-safe-cleanup
 ```
 
-安装后在「设置」左侧栏出现「安全清理」（与「通用设置 / 已归档会话 / Web 扩展」同级）。`dsh plugin add` 会自动应用包内 `cordis.patch.yml`（插入 `id: dsh-safe-cleanup`、`name: 'dsh-safe-cleanup'` 一行）；`dsh.bundle.patch` 声明使该包被 Harness 激活为一层、并被插件市场目录列为插件。
+安装后在「设置」左侧栏出现「安全清理」设置页。`dsh plugin add` 会自动应用包内 `cordis.patch.yml`（插入 `id: dsh-safe-cleanup`、`name: 'dsh-safe-cleanup'` 一行）；宿主入口按 Cordis 协议导出 `apply(ctx, config)`，浏览器半侧由 `package.json` 的 `dsh.client`（`platform: web`）交给官方客户端模块系统，并注册到 `settings.section` slot，宿主提供同源的 `/dsh-safe-cleanup/api/*` 接口（自定义请求头 + 同源校验）。`dsh.bundle.patch` 声明使该包被 Harness 激活为一层、并被插件市场目录列为插件。
 
 ```bash
 dsh --profile <your-profile> --dump-config   # 校验组合树
@@ -91,10 +91,13 @@ dsh-safe-cleanup --home /volume1/docker/deepseek-harness/data --apply --plan-id 
 
 WiseCare365 / 360 风格：先扫描、再清理。风险档 `safe / caution / risk`，仅 safe 默认勾选；有风险项显著提示且不会静默勾选；「已保护」只读分区不可勾选。基础扫描纯静态、零模型调用。
 
+界面由 `client/client.js` 通过官方 `settings.section` slot 挂载，分为「扫描结果」与「隔离区」两个页签：按分类筛选、搜索、一键全选无风险项、二次确认后清理、按批次恢复；清空隔离区需要两次独立确认。所有数据经宿主 `/dsh-safe-cleanup/api/*` 接口读写，接口强制要求 `x-dsh-safe-cleanup: 1` 请求头并校验同源，跨站页面无法调用。
+
 ## 测试与校验
 
 ```bash
 npm test                 # 全部验收测试（含中英双版文档契约校验）
+npm run check:client     # 浏览器半侧 bundle 冒烟校验
 npm run validate:market  # 官方 format 1 索引校验器
 ```
 

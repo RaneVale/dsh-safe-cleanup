@@ -3,7 +3,7 @@
   "name": "dsh-safe-cleanup",
   "displayNameKey": "meta.title",
   "entry": "./src/index.mjs",
-  "panel": "./src/panel/index.mjs",
+  "client": "./client/client.js",
   "locale": "./locale",
   "data": "$DSH_HOME/plugin-data/dsh-safe-cleanup",
   "trash": "$DSH_HOME/trash/dsh-safe-cleanup",

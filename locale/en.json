@@ -25,12 +25,16 @@
     "assignOwner": "Assign owner",
     "release": "Release",
     "selectAll": "Select all",
-    "invert": "Invert"
+    "invert": "Invert",
+    "clearSelection": "Clear selection",
+    "restore": "Restore",
+    "confirmPurge": "Confirm empty quarantine"
   },
   "status": {
     "scanning": "Scanning…",
     "scanned": "Scan complete",
     "elapsed": "Elapsed {ms} ms",
+    "elapsedLabel": "Scan duration",
     "reclaimable": "Total reclaimable space",
     "protectedCount": "Protected items",
     "discoveredPlugins": "Plugins discovered this run",
@@ -41,6 +45,7 @@
     "sizeUnit": "bytes"
   },
   "categories": {
+    "all": "All",
     "convCache": "Conversation and projection caches",
     "orphans": "Deleted-session residue (orphan attachments / projcache / cost-meter shards / spill)",
     "pluginCache": "Plugin caches and old install packages",
@@ -67,7 +72,8 @@
     "items": "Items to clean",
     "estimated": "Estimated reclaimable space",
     "purgeTitle": "Empty quarantine (second confirmation)",
-    "purgeBody": "This action is irreversible and must never be triggered by the model. Confirm again."
+    "purgeBody": "This action is irreversible and must never be triggered by the model. Confirm again.",
+    "purgeFinal": "Final confirmation: files in quarantine will be permanently deleted and cannot be recovered."
   },
   "table": {
     "selected": "Select",
@@ -80,7 +86,9 @@
     "sortBySize": "Sort by size",
     "search": "Search filter",
     "count": "Items",
-    "volume": "Volume"
+    "volume": "Volume",
+    "empty": "No matching items",
+    "createdAt": "Created"
   },
   "protection": {
     "dshModified": "Protected (modified by DSH)",
@@ -131,7 +139,8 @@
     "freed": "Freed {size}",
     "nothingSelected": "Nothing selected",
     "unclassifiedReadonly": "Unclassified items are read-only protected by default",
-    "applyDone": "Cleanup done: {ok} succeeded, {skip} skipped, {fail} failed"
+    "applyDone": "Cleanup done: {ok} succeeded, {skip} skipped, {fail} failed",
+    "quarantineEmpty": "Quarantine is empty"
   },
   "cli": {
     "usage": "Usage: dsh-safe-cleanup [--home <dir>] [--dry-run|--apply] [--plan-id <id>] [--confirm] [--include-ledger] [--json] [--restore <batchId>] [--list-batches] [--purge]",

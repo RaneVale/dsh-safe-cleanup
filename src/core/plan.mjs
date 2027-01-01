@@ -3,10 +3,26 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { ensureStateDirs } from './env.mjs';
 
+/** Directory size must use the same recursive semantics as the UI report. */
+function recursiveSize(caps, p) {
+  const P = caps?.pathImpl || path;
+  let total = 0;
+  let ents = [];
+  try { ents = fs.readdirSync(p, { withFileTypes: true }); } catch { return 0; }
+  for (const e of ents) {
+    if (e.isSymbolicLink()) continue;
+    const child = P.join(p, e.name);
+    let st;
+    try { st = fs.lstatSync(child); } catch { continue; }
+    total += st.isDirectory() ? recursiveSize(caps, child) : st.size;
+  }
+  return total;
+}
+
 export function fingerprint(caps, abs, withSha = false) {
   let st;
   try { st = fs.lstatSync(abs); } catch { return null; }
-  const fp = { size: st.size, mtimeMs: Math.round(st.mtimeMs) };
+  const fp = { size: st.isDirectory() ? recursiveSize(caps, abs) : st.size, mtimeMs: Math.round(st.mtimeMs) };
   if (withSha && st.isFile()) {
     try { fp.sha256 = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex'); } catch { /* noop */ }
   }

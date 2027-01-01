@@ -1,6 +1,29 @@
 import { loadPlan, fingerprint } from './plan.mjs';
 import { moveToTrash } from './trash.mjs';
 import { makePaths } from './paths.mjs';
+import { discover } from './discover.mjs';
+import { auditSessions } from './sessions.mjs';
+import { buildProtectedSet, loadSettings } from './protect.mjs';
+
+/**
+ * Rebuild the protected set P and the allowed derivable roots at EXECUTION
+ * time. A frozen plan may be stale (new session writes, newly installed
+ * plugins) or tampered with on disk, so the two-phase design must not rely on
+ * the plan alone for safety. This mirrors enumerateCandidates() exactly.
+ */
+function freshGuardContext(caps, paths) {
+  const discoverResult = discover(caps);
+  const audit = auditSessions(caps);
+  const protection = buildProtectedSet({
+    caps, discoverResult, audit, settings: loadSettings(caps), paths
+  });
+  const derivableRoots = [
+    ...caps.derivableRoots,
+    ...(discoverResult.pluginCacheDirs || []).map((d) => ({ abs: d.abs })),
+    ...(discoverResult.uninstalled || []).map((u) => ({ abs: u.dir }))
+  ];
+  return { protection, derivableRoots };
+}
 
 /**
  * Two-stage execution. Scan only produces a manifest; applying REQUIRES
@@ -21,27 +44,32 @@ export function apply({ caps, planId, confirm, selectedIds, i18n, paths = makePa
 
   const results = [];
   const toMove = [];
+  // P is checked BEFORE any candidate judgement, using freshly collected
+  // evidence rather than the (possibly stale) frozen plan.
+  const { protection, derivableRoots } = freshGuardContext(caps, paths);
   for (const it of plan.items) {
     if (!wanted.has(it.id)) continue;
-    if (!it.selectable || it.protectedHit) {
+    if (!it.selectable || it.protectedHit || protection.match(it.path)) {
       results.push({ id: it.id, path: it.path, status: 'skipped', reason: i18n.t('reasons.protectedSkip') });
       continue;
     }
-    const guard = paths.assertCandidateSafe(it.path);
+    const guard = paths.assertCandidateSafe(it.path, { derivableRoots });
     if (!guard.ok) {
       results.push({ id: it.id, path: it.path, status: 'skipped', reason: guard.reason });
       continue;
     }
     const cur = fingerprint(caps, it.path, withSha256 || Boolean(it.sha256));
+    // sha256 must match whenever the plan recorded one; a missing current hash
+    // (target turned into a directory / unreadable) is NOT a pass.
     if (!cur || cur.size !== it.size || Math.round(cur.mtimeMs) !== Math.round(it.mtimeMs)
-        || (it.sha256 && cur.sha256 && cur.sha256 !== it.sha256)) {
+        || (it.sha256 && cur.sha256 !== it.sha256)) {
       results.push({ id: it.id, path: it.path, status: 'skipped', reason: i18n.t('messages.fingerprintChanged') });
       continue;
     }
     toMove.push(it);
   }
 
-  const batch = toMove.length ? moveToTrash({ caps, items: toMove, i18n, paths }) : null;
+  const batch = toMove.length ? moveToTrash({ caps, items: toMove, i18n, paths, derivableRoots }) : null;
   for (const it of toMove) {
     const moved = batch?.results.find((r) => r.path === it.path);
     results.push({

@@ -7,7 +7,11 @@ import { computeViewState, renderPanel, renderConfirmDialog } from './ui.mjs';
 
 const PKG_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** Metadata used to inject the "安全清理" item into the Settings left sidebar. */
+/**
+ * Metadata of the settings page contributed by the browser half. DSH renders
+ * `settings.section` entries registered by the client plugin bundle; the host
+ * only supplies locale metadata (locale/*.json) and API routes.
+ */
 export function panelRegistration() {
   const pkg = readJsonSafe(path.join(PKG_ROOT, 'package.json')) || {};
   const patch = parsePatchYml(fs.readFileSync(path.join(PKG_ROOT, 'cordis.patch.yml'), 'utf8'));
@@ -16,13 +20,11 @@ export function panelRegistration() {
     name: pkg.name,
     insertName,
     nameMatches: insertName === pkg.name,
+    slot: 'settings.section',
+    clientEntry: './client/client.js',
     labelKey: 'meta.title',
     descriptionKey: 'meta.description',
-    group: 'settings',
-    sidebar: 'settings.sidebar',
-    sameLevelAs: ['通用设置', '已归档会话', 'Web 扩展'],
-    topbarIcon: false,
-    profiles: ['web', 'desktop', 'cli', 'acp', 'headless']
+    profiles: ['web', 'desktop']
   };
 }
 
@@ -47,6 +49,7 @@ export function createPanel(engine) {
     scan: doScan,
     getReport: () => report,
     getView: () => view,
+    getPhase: () => phase,
     render() {
       if (!report) return renderPanel(emptyReport(engine), computeViewState(emptyReport(engine)), engine.i18n, 'idle');
       return renderPanel(report, view, engine.i18n, phase);

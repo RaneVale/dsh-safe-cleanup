@@ -34,7 +34,7 @@ function safeRel(caps, abs) {
  * Deletion == move into DSH_HOME/trash/<plugin>/<timestamp>/, preserving the
  * relative path. Writes manifest + journal. Never uses an OS recycle bin.
  */
-export function moveToTrash({ caps, items, i18n, paths = makePaths(caps) }) {
+export function moveToTrash({ caps, items, i18n, paths = makePaths(caps), derivableRoots = null }) {
   ensureStateDirs(caps);
   const batchId = `${Date.now()}-${crypto.randomUUID().slice(0, 6)}`;
   const batchDir = path.join(caps.trashRoot, batchId);
@@ -63,7 +63,7 @@ export function moveToTrash({ caps, items, i18n, paths = makePaths(caps) }) {
       results.push(entry); journal(batchDir, { event: 'move', path: abs, status: 'failed', reason: entry.failure });
       continue;
     }
-    const guard = paths.assertCandidateSafe(abs);
+    const guard = paths.assertCandidateSafe(abs, derivableRoots ? { derivableRoots } : {});
     if (!guard.ok) {
       entry.status = 'failed'; entry.failure = guard.reason;
       results.push(entry); journal(batchDir, { event: 'move', path: abs, status: 'failed', reason: guard.reason });
@@ -121,21 +121,36 @@ export function readManifest(caps, batchId) {
 export function restoreBatch({ caps, batchId, i18n, paths = makePaths(caps) }) {
   const manifest = readManifest(caps, batchId);
   if (!manifest) return { ok: false, reason: i18n ? i18n.t('messages.notFound') : 'not found', results: [] };
-  const batchDir = path.join(caps.trashRoot, manifest.batchId);
+  // The manifest is on-disk state: never trust its batchId as a path component.
+  const safeId = String(manifest.batchId || '');
+  if (!/^[a-zA-Z0-9._-]+$/.test(safeId) || safeId.includes('..') || path.basename(safeId) !== safeId) {
+    return { ok: false, reason: i18n ? i18n.t('messages.notFound') : 'invalid batch', results: [] };
+  }
+  const batchDir = path.join(caps.trashRoot, safeId);
   const payloadDir = path.join(batchDir, 'payload');
   const results = [];
   for (const it of manifest.items) {
-    const src = path.join(payloadDir, it.rel);
-    const dst = path.join(caps.home, it.rel);
-    const r = { path: dst, rel: it.rel, status: 'restored', size: it.size };
+    const rel = String(it.rel || '');
+    const src = path.join(payloadDir, rel);
+    const dst = path.join(caps.home, rel);
+    const r = { path: dst, rel, status: 'restored', size: it.size };
     try {
+      // Both endpoints must stay inside their own roots; reject traversal,
+      // absolute rel, symlinked destinations and writes into the quarantine.
+      const relSafe = rel && !rel.startsWith('..') && !path.isAbsolute(rel) && safeRel(caps, dst) === rel;
+      const srcSafe = path.relative(payloadDir, path.resolve(src));
+      if (!relSafe || srcSafe.startsWith('..') || path.isAbsolute(srcSafe)) throw new Error('路径穿越或越界');
+      if (paths.isUnder(dst, caps.trashRoot)) throw new Error('目标位于隔离区内');
+      if (paths.isSymlinkOrJunction(dst) || paths.isSymlinkOrJunction(path.dirname(dst))) {
+        throw new Error('符号链接或联接');
+      }
       if (!fs.existsSync(src)) throw new Error('隔离区文件缺失');
       if (it.sha256) {
         const cur = crypto.createHash('sha256').update(fs.readFileSync(src)).digest('hex');
         if (cur !== it.sha256) throw new Error('内容校验不一致');
       }
       moveFile(src, dst);
-      journal(batchDir, { event: 'restore', path: dst, rel: it.rel, status: 'restored' });
+      journal(batchDir, { event: 'restore', path: dst, rel, status: 'restored' });
     } catch (e) {
       r.status = 'failed'; r.failure = String(e?.message || e);
       journal(batchDir, { event: 'restore', path: dst, status: 'failed', reason: r.failure });

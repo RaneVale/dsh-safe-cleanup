@@ -71,6 +71,14 @@ export function makePaths(caps) {
     const abs = P.resolve(String(target));
     if (hasTraversal(String(target))) return { ok: false, reason: '路径穿越' };
     if (isSymlinkOrJunction(abs)) return { ok: false, reason: '符号链接或联接' };
+    // realpath normalization: any ancestor symlink/junction (including one
+    // pointing outside DSH_HOME) must be rejected, not just the leaf.
+    let real = abs;
+    try { real = fs.realpathSync.native ? fs.realpathSync.native(abs) : abs; } catch { /* keep abs */ }
+    const a = canonical(abs);
+    const r = canonical(real);
+    const differs = isWin ? r.toLowerCase() !== a.toLowerCase() : r !== a;
+    if (differs) return { ok: false, reason: '符号链接或联接' };
     if (isDriveOrSystemRoot(abs, caps?.staticRoots || [])) return { ok: false, reason: '盘符根或系统根' };
 
     const home = caps?.home;

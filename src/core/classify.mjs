@@ -113,16 +113,19 @@ export function enumerateCandidates({ caps, discoverResult, protection, settings
   const seen = new Set();
 
   const roots = [];
+  // A root that is itself a symlink/junction must never be enumerated: its
+  // contents live outside DSH_HOME even though the path looks internal.
+  const usable = (p) => exists(p) && !paths.isSymlinkOrJunction(p);
   for (const r of caps.derivableRoots) {
-    if (!exists(r.abs)) continue;
+    if (!usable(r.abs)) continue;
     const nested = ['attachments', 'projcache', 'cost-meter', 'spill'];
     roots.push({ abs: r.abs, kind: r.id, mode: nested.includes(r.id) ? 'objects' : 'entries' });
   }
   for (const d of discoverResult.pluginCacheDirs) {
-    if (exists(d.abs)) roots.push({ abs: d.abs, kind: 'pluginCacheDir', mode: 'entries', plugin: d.plugin });
+    if (usable(d.abs)) roots.push({ abs: d.abs, kind: 'pluginCacheDir', mode: 'entries', plugin: d.plugin });
   }
   for (const u of discoverResult.uninstalled) {
-    if (exists(u.dir)) roots.push({ abs: u.dir, kind: 'uninstalled', mode: 'whole', plugin: u.name });
+    if (usable(u.dir)) roots.push({ abs: u.dir, kind: 'uninstalled', mode: 'whole', plugin: u.name });
   }
 
   const derivableRootsForGuard = [

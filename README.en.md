@@ -7,9 +7,9 @@
 - Pure Node >=20 (compatible with 24), ESM, **zero runtime dependencies**, zero outbound network requests.
 - Docker (UGREEN NAS / Linux x64) and Windows / macOS / Linux desktop share the same `src/core/*`; only the capability probe results in `env.mjs` differ.
 - Supports all profiles: `web / desktop / cli / acp / headless`.
-- Form factor: DSH Host bundle, `dsh.bundle.patch` -> `cordis.patch.yml`, automatically registered by `dsh plugin add`, **no manual insert needed**.
+- Form factor: DSH Host bundle; `dsh.bundle.patch` -> `cordis.patch.yml` registers the Loader row; the host entry exports the Cordis-standard `apply(ctx, config)` and the settings page is contributed by the `dsh.client` browser module into the official `settings.section` slot. `dsh plugin add` registers and activates it automatically, **no manual insert needed**.
 
-> Compatible with: dsh >=0.3.0-rc.1, Node.js >= 20
+> Compatible with: dsh >=0.4.0-rc.2, Node.js >= 20
 >
 > Install: `dsh plugin --profile web add github:RaneVale/dsh-safe-cleanup`
 
@@ -24,7 +24,7 @@ dsh plugin --profile desktop add dsh-safe-cleanup
 dsh plugin --profile <your-profile> add github:RaneVale/dsh-safe-cleanup
 ```
 
-After installation, the "Safe Cleanup" workbench appears in the left sidebar of Settings (at the same level as General Settings / Archived Sessions / Web Extensions). `dsh plugin add` automatically applies the bundled `cordis.patch.yml` (inserting `id: dsh-safe-cleanup` and a `name: 'dsh-safe-cleanup'` row); the `dsh.bundle.patch` declaration makes Harness activate the package as a layer and lists it as a plugin in marketplace catalogs.
+After installation, the "Safe Cleanup" settings page appears in the left sidebar of Settings. `dsh plugin add` automatically applies the bundled `cordis.patch.yml` (inserting `id: dsh-safe-cleanup` and a `name: 'dsh-safe-cleanup'` row); the host entry exports `apply(ctx, config)` per the Cordis contract, the browser half is delivered by `package.json`'s `dsh.client` (`platform: web`) through the official client module system and registers into the `settings.section` slot, and the host serves same-origin `/dsh-safe-cleanup/api/*` endpoints guarded by a custom request header and same-origin checks. The `dsh.bundle.patch` declaration makes Harness activate the package as a layer and lists it as a plugin in marketplace catalogs.
 
 ```bash
 dsh --profile <your-profile> --dump-config   # verify the composed tree
@@ -91,10 +91,13 @@ Without `--home`, `$DSH_HOME` and runtime detection are used in that order.
 
 WiseCare365 / 360 style: scan first, clean afterwards. Risk tiers `safe / caution / risk`, only `safe` is checked by default; risky items are prominently flagged and never silently selected; the "Protected" read-only section is not selectable. Basic scanning is purely static with zero model calls.
 
+The interface is mounted by `client/client.js` through the official `settings.section` slot and has two tabs, Scan results and Quarantine: category filters, search, one-click select all no-risk items, two-phase confirmed cleanup, and per-batch restore. Emptying the quarantine requires two separate confirmations. All data flows through the host `/dsh-safe-cleanup/api/*` endpoints, which require the `x-dsh-safe-cleanup: 1` header and enforce same-origin; cross-site pages cannot call them.
+
 ## Tests and validation
 
 ```bash
 npm test                 # full acceptance suite (incl. bilingual docs contract)
+npm run check:client     # browser-half bundle smoke check
 npm run validate:market  # official format 1 index validator
 ```
 

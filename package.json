@@ -1,11 +1,11 @@
 {
   "name": "dsh-safe-cleanup",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Safe cleanup for DeepSeek Harness: scan caches and orphan files while protecting DSH-modified system/config files and all installed plugin data.",
   "type": "module",
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.3.0-rc.1"
+    "dsh": ">=0.4.0-rc.2"
   },
   "bin": {
     "dsh-safe-cleanup": "./bin/cli.mjs"
@@ -15,10 +15,13 @@
     ".": "./src/index.mjs",
     "./core": "./src/core/index.mjs",
     "./cli": "./bin/cli.mjs",
+    "./client": "./client/client.js",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json"
   },
   "files": [
     "bin",
+    "client",
     "src",
     "locale",
     "market",
@@ -26,19 +29,23 @@
     "cordis.patch.yml",
     "dsh.bundle",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
-    "displayNameKey": "meta.title",
-    "locale": "locale",
-    "panel": "./src/panel/index.mjs",
-    "entry": "./src/index.mjs"
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "check:client": "node scripts/check-client-bundle.mjs",
     "validate:market": "node scripts/validate-market-index.mjs"
   },
   "keywords": [
@@ -66,6 +73,7 @@
     "url": "https://github.com/RaneVale/dsh-safe-cleanup/issues"
   },
   "devDependencies": {
+    "@deepseek-ai/cordis": "~4.3.0",
     "@deepseek-ai/dsh-plugin-market-index": "0.4.0-rc.2"
   }
 }

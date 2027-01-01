@@ -25,12 +25,16 @@
     "assignOwner": "指定归属",
     "release": "放行",
     "selectAll": "全选",
-    "invert": "反选"
+    "invert": "反选",
+    "clearSelection": "清除勾选",
+    "restore": "恢复",
+    "confirmPurge": "确认清空隔离区"
   },
   "status": {
     "scanning": "正在扫描…",
     "scanned": "扫描完成",
     "elapsed": "耗时 {ms} 毫秒",
+    "elapsedLabel": "扫描耗时",
     "reclaimable": "总可释放空间",
     "protectedCount": "已保护项数",
     "discoveredPlugins": "本次发现的插件数",
@@ -41,6 +45,7 @@
     "sizeUnit": "字节"
   },
   "categories": {
+    "all": "全部",
     "convCache": "对话缓存与投影缓存",
     "orphans": "已删会话残留（孤儿附件 / projcache / cost-meter 分片 / spill）",
     "pluginCache": "插件缓存与旧安装包",
@@ -67,7 +72,8 @@
     "items": "将清理的项数",
     "estimated": "预计释放空间",
     "purgeTitle": "清空隔离区（二次确认）",
-    "purgeBody": "此操作不可恢复，且禁止模型自动触发。请再次确认。"
+    "purgeBody": "此操作不可恢复，且禁止模型自动触发。请再次确认。",
+    "purgeFinal": "最后一次确认：隔离区中的文件将被永久删除，无法恢复。"
   },
   "table": {
     "selected": "勾选",
@@ -80,7 +86,9 @@
     "sortBySize": "按体积排序",
     "search": "搜索过滤",
     "count": "项数",
-    "volume": "体积"
+    "volume": "体积",
+    "empty": "没有匹配的项",
+    "createdAt": "创建时间"
   },
   "protection": {
     "dshModified": "受保护（DSH 修改过）",
@@ -131,7 +139,8 @@
     "freed": "已释放 {size}",
     "nothingSelected": "没有勾选任何项",
     "unclassifiedReadonly": "归属未知项默认只读保护",
-    "applyDone": "清理完成：成功 {ok} 项，跳过 {skip} 项，失败 {fail} 项"
+    "applyDone": "清理完成：成功 {ok} 项，跳过 {skip} 项，失败 {fail} 项",
+    "quarantineEmpty": "隔离区为空"
   },
   "cli": {
     "usage": "用法：dsh-safe-cleanup [--home <dir>] [--dry-run|--apply] [--plan-id <id>] [--confirm] [--include-ledger] [--json] [--restore <batchId>] [--list-batches] [--purge]",
